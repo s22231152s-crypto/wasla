@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة إدارة وصلة</title>
+<style>
+:root{--ink:#0f1b2d;--mute:#6b7a8c;--line:#e3e8ef;--bg:#f6f8fb;--brand:#0b5fff;--bad:#d92d20;--ok:#0f9d6b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:14px 0;position:sticky;top:0;z-index:5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;flex:1}
+button,input,select,textarea{font:inherit}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.d{color:var(--bad)}
+nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.box h2{margin:0 0 10px;font-size:17px}
+.help{color:var(--mute);font-size:13.5px;margin:4px 0 10px}
+label{display:block;font-size:13px;font-weight:600;color:#3a4a5f;margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff}
+textarea{min-height:60px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{color:var(--mute);font-weight:600;font-size:13px}
+.tw{overflow-x:auto}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.tag{font-size:12px;background:#fff1eb;color:#c2410c;border-radius:999px;padding:2px 8px}
+.page{display:none}.page.on{display:block}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;display:none}
+code{background:#f1f4f8;padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+.ltr{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>لوحة إدارة وصلة</h1>
+  <button class="btn" id="preview">معاينة الموقع</button>
+  <button class="btn" id="imp">استيراد data.json</button>
+  <button class="btn p" id="exp">تنزيل data.json</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</div></header>
+
+<div class="wrap">
+  <div class="box" style="margin-top:16px;background:#eef4ff;border-color:#cfe0ff">
+    <b>طريقة العمل:</b> أضف منتجاتك وروابط التسويق هنا، ثم اضغط «تنزيل data.json» وارفع الملف بجانب <code>index.html</code> في مستودع GitHub. التعديلات تُحفظ تلقائيًا في هذا المتصفح حتى ترفعها. زر «معاينة» يريك الموقع بالبيانات الحالية قبل رفعها.
+  </div>
+  <nav id="nav">
+    <button data-p="products" class="on">المنتجات</button>
+    <button data-p="stores">المتاجر ومعرّفات التسويق</button>
+    <button data-p="coupons">الكوبونات</button>
+    <button data-p="site">إعدادات الموقع</button>
+  </nav>
+
+  <!-- PRODUCTS -->
+  <div class="page on" data-p="products">
+    <div class="box">
+      <h2 id="pfTitle">إضافة منتج</h2>
+      <p class="help">الصق رابط التسويق الذي يعطيك إياه برنامج المتجر (AliExpress Portals أو Temu أو Admitad…). في أمازون يكفي رابط المنتج العادي، والموقع يضيف معرّفك تلقائيًا من صفحة «المتاجر».</p>
+      <form id="pf">
+        <input type="hidden" name="id">
+        <div class="g">
+          <div><label>المتجر</label><select name="store" id="pStore"></select></div>
+          <div><label>القسم</label><select name="cat" id="pCat"></select></div>
+          <div style="grid-column:1/-1"><label>رابط المنتج / رابط التسويق</label><input name="url" class="ltr" required placeholder="https://…"></div>
+          <div><label>الاسم بالعربية</label><input name="t_ar" required></div>
+          <div><label>الاسم بالإنجليزية</label><input name="t_en" class="ltr"></div>
+          <div><label>الاسم بالفرنسية</label><input name="t_fr" class="ltr"></div>
+          <div><label>الاسم بالبرتغالية</label><input name="t_pt" class="ltr"></div>
+          <div style="grid-column:1/-1"><label>رابط الصورة (اختياري: صورة يسمح البرنامج باستخدامها، مثل التي تعطيها أداة الروابط)</label><input name="img" class="ltr" placeholder="https://…"></div>
+          <div><label>السعر (اختياري — اتركه فارغًا إن كان يتغير)</label><input name="price" placeholder="$19.99"></div>
+          <div><label>السعر قبل التخفيض (اختياري)</label><input name="old"></div>
+          <div><label>نسبة التخفيض % (اختياري)</label><input name="off" type="number" min="0" max="99"></div>
+          <div><label>وصف قصير بالعربية (اختياري)</label><input name="d_ar"></div>
+          <div><label>وصف قصير بالإنجليزية (اختياري)</label><input name="d_en" class="ltr"></div>
+          <div style="display:flex;align-items:end;gap:8px"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" name="hot" style="width:auto"> 🔥 رائج (يظهر في الرئيسية أولًا)</label></div>
+        </div>
+        <div class="row"><button class="btn p" type="submit" id="pSave">إضافة</button><button class="btn" type="button" id="pCancel" hidden>إلغاء التعديل</button></div>
+      </form>
+    </div>
+    <div class="box">
+      <div class="row" style="margin-top:0"><h2 style="flex:1;margin:0">المنتجات (<span id="pN">0</span>)</h2><input id="pQ" placeholder="بحث…" style="max-width:220px"><button class="btn d" id="pClear">حذف أمثلة البداية</button></div>
+      <div class="tw"><table><thead><tr><th>المنتج</th><th>المتجر</th><th>القسم</th><th></th></tr></thead><tbody id="pT"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- STORES -->
+  <div class="page" data-p="stores">
+    <div class="box">
+      <h2>المتاجر</h2>
+      <p class="help"><b>المعامل والمعرّف:</b> لأمازون اكتب المعامل <code>tag</code> ومعرّفك مثل <code>yourname-20</code>، فيُضاف تلقائيًا إلى كل روابط أمازون. للمتاجر التي تعطيك رابط تتبّع كاملًا (AliExpress وTemu وأغلب الشبكات) اترك الحقلين فارغين، والصق رابط التتبع في كل منتج، وفي «رابط صفحة العروض» هنا.</p>
+      <div class="tw"><table><thead><tr><th>المفتاح</th><th>الاسم</th><th>اللون</th><th>رابط صفحة العروض</th><th>المعامل</th><th>معرّفك</th><th></th></tr></thead><tbody id="sT"></tbody></table></div>
+      <div class="row"><input id="sKey" placeholder="مفتاح متجر جديد، مثل shein" class="ltr" style="max-width:240px"><button class="btn" id="sAdd">إضافة متجر</button></div>
+    </div>
+  </div>
+
+  <!-- COUPONS -->
+  <div class="page" data-p="coupons">
+    <div class="box">
+      <h2>إضافة كوبون</h2>
+      <p class="help">أضف فقط الأكواد التي يعطيك إياها برنامج التسويق أو المتجر رسميًا.</p>
+      <form id="cf"><div class="g">
+        <div><label>المتجر</label><select name="store" id="cStore"></select></div>
+        <div><label>الكود</label><input name="code" required class="ltr"></div>
+        <div><label>قيمة الخصم (مثل 10% أو $5)</label><input name="off"></div>
+        <div><label>ينتهي في (اختياري)</label><input name="ends" type="date"></div>
+        <div><label>الوصف بالعربية</label><input name="t_ar" required></div>
+        <div><label>الوصف بالإنجليزية</label><input name="t_en" class="ltr"></div>
+        <div><label>الوصف بالفرنسية</label><input name="t_fr" class="ltr"></div>
+        <div><label>الوصف بالبرتغالية</label><input name="t_pt" class="ltr"></div>
+        <div style="grid-column:1/-1"><label>رابط التسويق (اختياري)</label><input name="url" class="ltr"></div>
+      </div><div class="row"><button class="btn p">إضافة الكوبون</button></div></form>
+    </div>
+    <div class="box"><h2>الكوبونات</h2><div class="tw"><table><thead><tr><th>الكود</th><th>المتجر</th><th>الوصف</th><th>ينتهي</th><th></th></tr></thead><tbody id="cT"></tbody></table></div></div>
+  </div>
+
+  <!-- SITE -->
+  <div class="page" data-p="site">
+    <div class="box">
+      <h2>إعدادات الموقع</h2>
+      <form id="siteF"><div class="g">
+        <div><label>اسم المنصة</label><input name="name"></div>
+        <div><label>بريد التواصل</label><input name="email" class="ltr"></div>
+        <div><label>رابط قناة واتساب</label><input name="whatsapp" class="ltr" placeholder="https://whatsapp.com/channel/…"></div>
+        <div><label>رابط قناة تيليغرام</label><input name="telegram" class="ltr" placeholder="https://t.me/…"></div>
+      </div><div class="row"><button class="btn p">حفظ</button></div></form>
+    </div>
+    <div class="box"><h2>البدء من جديد</h2><p class="help">يمسح المسودة المحفوظة في هذا المتصفح ويعيد بيانات البداية.</p><button class="btn d" id="reset">إعادة الضبط</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const CAT_NAMES={electronics:'إلكترونيات',phones:'هواتف وإكسسوارات',fashion:'أزياء',home:'المنزل والمطبخ',beauty:'جمال وعناية',sports:'رياضة',kids:'أطفال وألعاب',computers:'كمبيوتر',auto:'سيارات',tools:'أدوات'};
+const KEY='wasla-draft';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null;
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',1800)}
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+const validUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'}catch(e){return false}};
+
+async function load(){
+  const draft=localStorage.getItem(KEY);
+  if(draft){try{D=JSON.parse(draft)}catch(e){}}
+  if(!D){try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)D=await r.json()}catch(e){}}
+  if(!D){D=await fromIndex()}
+  D.site=D.site||{};D.stores=D.stores||{};D.products=D.products||[];D.coupons=D.coupons||[];
+  save();render()}
+/* first run: read the sample data embedded in index.html */
+async function fromIndex(){try{const html=await (await fetch('index.html')).text();
+  const grab=n=>{const m=html.match(new RegExp('const '+n+'\\s*=\\s*([\\s\\S]*?\\n[}\\]]);'));return m?Function('return '+m[1])():null};
+  return {site:grab('SITE')||{},stores:grab('DEFAULT_STORES')||{},products:(grab('SAMPLE')||[]).map(p=>({...p,sample:1})),coupons:[]}}
+  catch(e){return {site:{name:'Wasla'},stores:{},products:[],coupons:[]}}}
+
+function storeOpts(){return Object.entries(D.stores).map(([k,s])=>`<option value="${esc(k)}">${esc(s.name)}</option>`).join('')}
+function render(){
+  $('pStore').innerHTML=storeOpts();$('cStore').innerHTML=storeOpts();
+  $('pCat').innerHTML=Object.entries(CAT_NAMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const q=$('pQ').value.trim().toLowerCase();
+  const L=D.products.filter(p=>!q||JSON.stringify(p.t).toLowerCase().includes(q));
+  $('pN').textContent=D.products.length;
+  $('pT').innerHTML=L.map(p=>{const s=D.stores[p.store]||{name:p.store,color:'#999'};return `<tr><td>${p.hot?'🔥 ':''}${esc(p.t?.ar||p.t?.en)} ${p.sample?'<span class="tag">مثال</span>':''}<br><a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--mute)" class="ltr">${esc((p.url||'').slice(0,60))}…</a></td>
+    <td><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</td><td>${esc(CAT_NAMES[p.cat]||p.cat)}</td>
+    <td style="white-space:nowrap"><button class="btn" data-edit="${esc(p.id)}">تعديل</button> <button class="btn d" data-del="${esc(p.id)}">حذف</button></td></tr>`}).join('')||'<tr><td colspan="4" style="color:var(--mute)">لا توجد منتجات بعد.</td></tr>';
+  $('sT').innerHTML=Object.entries(D.stores).map(([k,s])=>`<tr data-k="${esc(k)}"><td><code>${esc(k)}</code></td>
+    <td><input data-f="name" value="${esc(s.name)}"></td><td><input data-f="color" type="color" value="${esc(s.color||'#888888')}" style="width:52px;padding:2px"></td>
+    <td><input data-f="deals" class="ltr" value="${esc(s.deals||s.home||'')}"></td><td><input data-f="param" class="ltr" value="${esc(s.param||'')}" style="width:80px"></td>
+    <td><input data-f="id" class="ltr" value="${esc(s.id||'')}"></td><td><button class="btn d" data-sdel="${esc(k)}">حذف</button></td></tr>`).join('');
+  $('cT').innerHTML=D.coupons.map((c,i)=>`<tr><td><code>${esc(c.code)}</code></td><td>${esc(D.stores[c.store]?.name||c.store)}</td><td>${esc(c.t?.ar)}</td><td>${esc(c.ends||'—')}</td><td><button class="btn d" data-cdel="${i}">حذف</button></td></tr>`).join('')||'<tr><td colspan="5" style="color:var(--mute)">لا توجد كوبونات.</td></tr>';
+  const f=$('siteF');['name','email','whatsapp','telegram'].forEach(k=>f[k].value=D.site[k]||'');
+}
+
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===b.dataset.p))};
+
+$('pf').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim();
+  if(!validUrl(v('url')))return toast('رابط المنتج غير صالح');
+  if(v('img')&&!validUrl(v('img')))return toast('رابط الصورة غير صالح');
+  const p={id:v('id')||'p'+Date.now().toString(36),store:v('store'),cat:v('cat'),url:v('url'),t:{ar:v('t_ar'),en:v('t_en'),fr:v('t_fr'),pt:v('t_pt')}};
+  const d={ar:v('d_ar'),en:v('d_en')};if(d.ar||d.en)p.d=d;
+  ['img','price','old','off'].forEach(k=>{if(v(k))p[k]=v(k)});if(f.hot.checked)p.hot=1;
+  const i=D.products.findIndex(x=>x.id===p.id);
+  if(i>=0){p.added=D.products[i].added;D.products[i]=p}else{p.added=new Date().toISOString().slice(0,10);D.products.unshift(p)}
+  save();resetForm();render();toast(i>=0?'تم حفظ التعديل':'تمت إضافة المنتج')};
+function resetForm(){$('pf').reset();$('pf').id.value='';$('pfTitle').textContent='إضافة منتج';$('pSave').textContent='إضافة';$('pCancel').hidden=true}
+$('pCancel').onclick=resetForm;
+$('pQ').oninput=render;
+$('pClear').onclick=()=>{const n=D.products.filter(p=>p.sample).length;if(!n)return toast('لا توجد أمثلة');if(confirm('حذف '+n+' من منتجات الأمثلة؟')){D.products=D.products.filter(p=>!p.sample);save();render()}};
+
+document.addEventListener('click',e=>{
+  const ed=e.target.closest('[data-edit]');if(ed){const p=D.products.find(x=>x.id===ed.dataset.edit),f=$('pf');
+    f.id.value=p.id;f.store.value=p.store;f.cat.value=p.cat;f.url.value=p.url||'';['ar','en','fr','pt'].forEach(l=>f['t_'+l].value=p.t?.[l]||'');
+    f.d_ar.value=p.d?.ar||'';f.d_en.value=p.d?.en||'';['img','price','old','off'].forEach(k=>f[k].value=p[k]||'');f.hot.checked=!!p.hot;
+    $('pfTitle').textContent='تعديل منتج';$('pSave').textContent='حفظ التعديل';$('pCancel').hidden=false;scrollTo({top:0,behavior:'smooth'});return}
+  const dl=e.target.closest('[data-del]');if(dl){if(confirm('حذف هذا المنتج؟')){D.products=D.products.filter(x=>x.id!==dl.dataset.del);save();render()}return}
+  const sd=e.target.closest('[data-sdel]');if(sd){const k=sd.dataset.sdel,n=D.products.filter(p=>p.store===k).length;
+    if(n)return toast('لا يمكن حذف متجر له '+n+' منتج');if(confirm('حذف المتجر؟')){delete D.stores[k];save();render()}return}
+  const cd=e.target.closest('[data-cdel]');if(cd){D.coupons.splice(+cd.dataset.cdel,1);save();render();return}
+});
+$('sT').addEventListener('change',e=>{const i=e.target.closest('[data-f]'),k=e.target.closest('tr')?.dataset.k;if(!i||!k)return;
+  if(i.dataset.f==='deals'&&i.value&&!validUrl(i.value)){toast('الرابط غير صالح');return}
+  D.stores[k][i.dataset.f]=i.value.trim();if(i.dataset.f==='deals'&&!D.stores[k].home)D.stores[k].home=i.value.trim();save();render();toast('تم الحفظ')});
+$('sAdd').onclick=()=>{const k=$('sKey').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!k)return toast('اكتب مفتاحًا بالإنجليزية');
+  if(D.stores[k])return toast('موجود مسبقًا');D.stores[k]={name:k,color:'#64748b',home:'',deals:'',param:'',id:''};$('sKey').value='';save();render()};
+$('cf').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim();if(v('url')&&!validUrl(v('url')))return toast('الرابط غير صالح');
+  const c={store:v('store'),code:v('code'),off:v('off'),t:{ar:v('t_ar'),en:v('t_en'),fr:v('t_fr'),pt:v('t_pt')}};if(v('ends'))c.ends=v('ends');if(v('url'))c.url=v('url');
+  D.coupons.unshift(c);save();f.reset();render();toast('تمت إضافة الكوبون')};
+$('siteF').onsubmit=e=>{e.preventDefault();const f=e.target;['name','email','whatsapp','telegram'].forEach(k=>{const x=f[k].value.trim();if(x)D.site[k]=x;else delete D.site[k]});save();toast('تم الحفظ')};
+$('reset').onclick=async()=>{if(!confirm('مسح كل التعديلات غير المرفوعة؟'))return;localStorage.removeItem(KEY);D=null;load()};
+$('exp').onclick=()=>{const out={...D,products:D.products.map(({sample,...p})=>p)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));a.download='data.json';a.click();toast('ارفع data.json بجانب index.html')};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.products||!d.stores)throw 0;D=d;D.coupons=D.coupons||[];D.site=D.site||{};save();render();toast('تم الاستيراد')}catch(e){toast('ملف غير صالح')}$('file').value=''};
+$('preview').onclick=()=>{save();open('index.html?draft=1','_blank')};
+load();
+</script>
+</body>
+</html>

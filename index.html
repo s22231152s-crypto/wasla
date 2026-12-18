@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wasla — وصلة</title>
+<meta name="description" content="Wasla: the best products and deals from the world's top online stores, in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1b2d;--ink2:#3a4a5f;--mute:#6b7a8c;--line:#e3e8ef;--bg:#f6f8fb;--card:#fff;--brand:#0b5fff;--brand2:#0847c4;--hot:#ff5a1f;--ok:#0f9d6b;--gold:#ffb020;--r:14px;--sh:0 1px 2px rgba(15,27,45,.06),0 6px 20px rgba(15,27,45,.06)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+/* top bar + header */
+.disc{background:var(--ink);color:#cfd8e3;font-size:13px;text-align:center;padding:7px 12px}
+.disc a{color:#fff;text-decoration:underline}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:22px;letter-spacing:-.02em;flex:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#7a3cff);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.logo small{font-weight:600;color:var(--mute);font-size:14px}
+.search{flex:1;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.search input{flex:1;border:0;background:transparent;padding:11px 16px;outline:0}
+.search button{border:0;background:var(--brand);color:#fff;padding:0 18px;font-weight:600}
+.lang{border:1px solid var(--line);border-radius:999px;background:#fff;padding:9px 12px;flex:none}
+.fav-btn{border:1px solid var(--line);border-radius:999px;background:#fff;padding:9px 13px;flex:none;position:relative}
+.fav-btn b{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--hot);color:#fff;font-size:11px;border-radius:999px;padding:1px 6px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;padding:10px 14px;font-weight:600;color:var(--ink2);border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--brand);border-color:var(--brand)}
+@media(max-width:720px){.hd{flex-wrap:wrap}.search{order:3;flex-basis:100%}.logo small{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,#d9e6ff 0,transparent 60%),radial-gradient(900px 400px at 0% 110%,#ffe6d9 0,transparent 55%),#fff;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),#7a3cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--ink2);font-size:18px;margin:0 0 22px;max-width:560px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:700;box-shadow:0 8px 20px rgba(11,95,255,.25)}
+.cta:hover{background:var(--brand2)}
+.cta.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--ink2);font-size:14px}
+.trust span::before{content:"✓ ";color:var(--ok);font-weight:800}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mosaic a{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-size:clamp(28px,4vw,46px);box-shadow:var(--sh);transition:transform .2s}
+.mosaic a:hover{transform:translateY(-3px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:28px;padding-bottom:28px}.mosaic{grid-template-columns:repeat(6,1fr)}.mosaic a{border-radius:12px;font-size:24px}}
+
+/* sections */
+section{padding:34px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sh h2{margin:0;font-size:clamp(21px,2.6vw,28px);letter-spacing:-.02em}
+.sh a{color:var(--brand);font-weight:600;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 10px;text-align:center;font-weight:600;font-size:14px;transition:.2s}
+.cat span{display:block;font-size:30px;margin-bottom:6px}
+.cat:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--sh)}
+
+/* product cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.go a{font-size:13px;padding:9px 4px;white-space:nowrap}.go button{width:36px}.cb{padding:10px}.card h3{font-size:14.5px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.2s;position:relative}
+.card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:56px;position:relative;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.badges{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
+.bd{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#fff;color:var(--ink)}
+.bd.hot{background:var(--hot);color:#fff}.bd.new{background:var(--ok);color:#fff}.bd.off{background:var(--gold);color:var(--ink)}
+.heart{position:absolute;top:8px;inset-inline-end:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:17px;display:grid;place-items:center}
+.heart.on{color:var(--hot)}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.store{font-size:12px;font-weight:700;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px;color:var(--ink2)}
+.store i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.card h3{margin:0;font-size:15.5px;line-height:1.35;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:19px}.price s{color:var(--mute);font-size:14px}
+.price small{color:var(--mute);font-size:13px}
+.go{margin-top:auto;display:flex;gap:8px}
+.go a,.go button{flex:1;text-align:center;border-radius:10px;padding:10px;font-weight:700;font-size:14px;border:0}
+.go a{background:var(--brand);color:#fff}.go a:hover{background:var(--brand2)}
+.go button{flex:none;width:42px;background:#25d366;color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px;background:#fff;border:1px dashed var(--line);border-radius:var(--r)}
+
+/* stores */
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--c)}
+.st h3{margin:0;font-size:19px}.st p{margin:0;color:var(--ink2);font-size:14px}
+.st .row{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.st .row a{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px;font-weight:600;font-size:14px}
+.st .row a.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* coupons */
+.coupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.cp{background:#fff;border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:96px 1fr;overflow:hidden}
+.cp .l{background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;text-align:center;padding:8px;border-inline-end:2px dashed rgba(255,255,255,.6)}
+.cp .r{padding:14px;display:flex;flex-direction:column;gap:8px}
+.cp h3{margin:0;font-size:15px}.cp p{margin:0;font-size:13px;color:var(--mute)}
+.code{display:flex;border:2px dashed var(--brand);border-radius:10px;overflow:hidden}
+.code span{flex:1;padding:8px 10px;font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.06em}
+.code button{border:0;background:var(--brand);color:#fff;padding:0 12px;font-weight:700;font-size:13px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e8efff;color:var(--brand);font-weight:800;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--ink2);font-size:14.5px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* newsletter / community band */
+.band{background:linear-gradient(135deg,#0b5fff,#7a3cff);color:#fff;border-radius:20px;padding:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:center}
+.band h2{margin:0 0 6px;font-size:26px}.band p{margin:0;opacity:.9}
+.band .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.band .acts a{background:#fff;color:var(--ink);border-radius:999px;padding:12px 18px;font-weight:700}
+@media(max-width:760px){.band{grid-template-columns:1fr}.band .acts{justify-content:flex-start}}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.toolbar select{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 12px}
+.toolbar .count{color:var(--mute);font-size:14px;margin-inline-start:auto}
+
+/* modal */
+dialog{border:0;border-radius:20px;padding:0;max-width:760px;width:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(15,27,45,.55)}
+.md{display:grid;grid-template-columns:1fr 1.1fr}
+.md .thumb{aspect-ratio:auto;min-height:280px;font-size:90px}
+.md .in{padding:22px;display:flex;flex-direction:column;gap:12px}
+.md h2{margin:0;font-size:22px;line-height:1.3}
+.md p{margin:0;color:var(--ink2)}
+.md .x{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:20px;box-shadow:var(--sh);z-index:2}
+.md .buy{display:block;text-align:center;background:var(--brand);color:#fff;border-radius:12px;padding:14px;font-weight:800;font-size:16px}
+.md .share{display:flex;gap:8px}
+.md .share a,.md .share button{flex:1;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;font-weight:600;font-size:14px}
+.md small.note{color:var(--mute);font-size:12.5px}
+@media(max-width:640px){.md{grid-template-columns:1fr}.md .thumb{min-height:180px}}
+
+/* footer */
+footer{background:var(--ink);color:#c5d0dc;margin-top:40px;padding:36px 0 24px;font-size:14px}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer a{display:block;padding:3px 0;color:#c5d0dc}footer a:hover{color:#fff}
+footer .legal{border-top:1px solid #24344a;margin-top:24px;padding-top:16px;font-size:12.5px;color:#8fa0b4}
+@media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+.page{display:none}.page.on{display:block}
+.prose{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,32px);max-width:820px}
+.prose h2{margin-top:0}.prose p,.prose li{color:var(--ink2)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;display:none;z-index:50}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="disc" id="discTop"></div>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <a href="#/" class="logo" aria-label="Wasla"><i>W</i><span class="bn">Wasla</span><small>وصلة</small></a>
+      <form class="search" id="sf" role="search"><input id="q" type="search" autocomplete="off"><button type="submit" id="qBtn"></button></form>
+      <button type="button" class="fav-btn" id="favBtn" aria-label="Favorites">♥ <b id="favN" hidden>0</b></button>
+      <select class="lang" id="lang" aria-label="Language">
+        <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option>
+      </select>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div class="page" data-p="home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1 id="hTitle"></h1>
+      <p id="hSub"></p>
+      <a href="#/deals" class="cta" id="hCta"></a> <a href="#/stores" class="cta ghost" id="hCta2"></a>
+      <div class="trust" id="hTrust"></div>
+    </div>
+    <div class="mosaic" id="mosaic"></div>
+  </div></div>
+  <section><div class="wrap">
+    <div class="sh"><h2 id="tCats"></h2></div>
+    <div class="cats" id="homeCats"></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sh"><h2 id="tHot"></h2><a href="#/deals" id="tAll"></a></div>
+    <div class="grid" id="homeHot"></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sh"><h2 id="tStores"></h2><a href="#/stores" id="tAllStores"></a></div>
+    <div class="stores" id="homeStores"></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sh"><h2 id="tHow"></h2></div>
+    <div class="steps" id="steps"></div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="band"><div><h2 id="bTitle"></h2><p id="bText"></p></div><div class="acts" id="bActs"></div></div>
+  </div></section>
+</div>
+
+<!-- DEALS -->
+<div class="page" data-p="deals"><section><div class="wrap">
+  <div class="sh"><h2 id="dTitle"></h2></div>
+  <div class="chips" id="dCats" style="margin-bottom:12px"></div>
+  <div class="toolbar">
+    <select id="dStore" aria-label="Store"></select>
+    <select id="dSort" aria-label="Sort"></select>
+    <span class="count" id="dCount"></span>
+  </div>
+  <div class="grid" id="dGrid"></div>
+</div></section></div>
+
+<!-- STORES -->
+<div class="page" data-p="stores"><section><div class="wrap">
+  <div class="sh"><h2 id="sTitle"></h2></div>
+  <div class="stores" id="sGrid"></div>
+</div></section></div>
+
+<!-- COUPONS -->
+<div class="page" data-p="coupons"><section><div class="wrap">
+  <div class="sh"><h2 id="cTitle"></h2></div>
+  <p id="cIntro" style="color:var(--ink2);margin-top:-6px"></p>
+  <div class="coupons" id="cGrid"></div>
+</div></section></div>
+
+<!-- FAVORITES -->
+<div class="page" data-p="favorites"><section><div class="wrap">
+  <div class="sh"><h2 id="fTitle"></h2></div>
+  <div class="grid" id="fGrid"></div>
+</div></section></div>
+
+<!-- ABOUT / DISCLOSURE -->
+<div class="page" data-p="about"><section><div class="wrap"><div class="prose" id="about"></div></div></section></div>
+<div class="page" data-p="privacy"><section><div class="wrap"><div class="prose" id="privacy"></div></div></section></div>
+</main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div><div class="logo" style="color:#fff"><i>W</i><span class="bn">Wasla</span></div><p id="fAbout" style="max-width:420px"></p></div>
+    <div><h4 id="fExplore"></h4><div id="fLinks1"></div></div>
+    <div><h4 id="fInfo"></h4><div id="fLinks2"></div></div>
+  </div>
+  <div class="legal" id="fLegal"></div>
+</div></footer>
+
+<dialog id="dlg"><div style="position:relative"><button class="x" id="dlgX" aria-label="Close">×</button><div class="md" id="md"></div></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   SITE SETTINGS — edit these, or use admin.html to manage everything
+   ===================================================================== */
+const SITE = {
+  name: 'Wasla',
+  whatsapp: '',          // your WhatsApp channel/group link, e.g. https://whatsapp.com/channel/...
+  telegram: '',          // your Telegram channel link
+  email: 'contact@example.com'
+};
+
+/* Stores. "param"/"id": for stores whose affiliate links work by adding a
+   query parameter (e.g. Amazon: tag=yourid-20). For networks that give you a
+   full tracking link (AliExpress Portals, Temu, Admitad, Awin...), paste that
+   tracking link directly as the product url and leave id empty. */
+const DEFAULT_STORES = {
+  amazon:     {name:'Amazon',     color:'#ff9900', home:'https://www.amazon.com/',  deals:'https://www.amazon.com/deals', param:'tag', id:''},
+  aliexpress: {name:'AliExpress', color:'#e62e04', home:'https://www.aliexpress.com/', deals:'https://www.aliexpress.com/', param:'', id:''},
+  temu:       {name:'Temu',       color:'#fb7701', home:'https://www.temu.com/', deals:'https://www.temu.com/', param:'', id:''},
+  ebay:       {name:'eBay',       color:'#0064d2', home:'https://www.ebay.com/', deals:'https://www.ebay.com/deals', param:'', id:''},
+  noon:       {name:'noon',       color:'#e6c300', home:'https://www.noon.com/', deals:'https://www.noon.com/', param:'', id:''},
+  jumia:      {name:'Jumia',      color:'#f68b1e', home:'https://www.jumia.com/', deals:'https://www.jumia.com/', param:'', id:''}
+};
+
+const CATS = {
+  electronics:{i:'🎧',bg:'#e6efff',ar:'إلكترونيات',en:'Electronics',fr:'Électronique',pt:'Eletrônicos'},
+  phones:{i:'📱',bg:'#efe8ff',ar:'هواتف وإكسسوارات',en:'Phones & accessories',fr:'Téléphones & accessoires',pt:'Celulares e acessórios'},
+  fashion:{i:'👗',bg:'#ffe8ef',ar:'أزياء',en:'Fashion',fr:'Mode',pt:'Moda'},
+  home:{i:'🛋️',bg:'#fff3e0',ar:'المنزل والمطبخ',en:'Home & kitchen',fr:'Maison & cuisine',pt:'Casa e cozinha'},
+  beauty:{i:'💄',bg:'#ffe9f6',ar:'جمال وعناية',en:'Beauty & care',fr:'Beauté & soins',pt:'Beleza e cuidados'},
+  sports:{i:'⚽',bg:'#e5f8ef',ar:'رياضة',en:'Sports',fr:'Sport',pt:'Esportes'},
+  kids:{i:'🧸',bg:'#fff8d6',ar:'أطفال وألعاب',en:'Kids & toys',fr:'Enfants & jouets',pt:'Infantil e brinquedos'},
+  computers:{i:'💻',bg:'#e3f4ff',ar:'كمبيوتر',en:'Computers',fr:'Informatique',pt:'Informática'},
+  auto:{i:'🚗',bg:'#eceff3',ar:'سيارات',en:'Auto',fr:'Auto',pt:'Automotivo'},
+  tools:{i:'🛠️',bg:'#f1f5e6',ar:'أدوات',en:'Tools',fr:'Outils',pt:'Ferramentas'}
+};
+
+/* Sample entries: each links to a store's search results for that kind of
+   product. Replace them with your own picks and affiliate links (admin.html). */
+const SAMPLE = [
+  {id:'p1',store:'amazon',cat:'electronics',hot:1,url:'https://www.amazon.com/s?k=wireless+earbuds',t:{ar:'سماعات لاسلكية بعزل الضوضاء',en:'Noise-cancelling wireless earbuds',fr:'Écouteurs sans fil à réduction de bruit',pt:'Fones sem fio com cancelamento de ruído'}},
+  {id:'p2',store:'aliexpress',cat:'phones',hot:1,url:'https://www.aliexpress.com/w/wholesale-phone-case.html',t:{ar:'أغطية وحمايات للهواتف',en:'Phone cases & screen protectors',fr:'Coques et protections d’écran',pt:'Capas e películas para celular'}},
+  {id:'p3',store:'temu',cat:'home',url:'https://www.temu.com/search_result.html?search_key=kitchen%20organizer',t:{ar:'منظِّمات المطبخ والتخزين',en:'Kitchen organizers & storage',fr:'Rangements de cuisine',pt:'Organizadores de cozinha'}},
+  {id:'p4',store:'amazon',cat:'computers',hot:1,url:'https://www.amazon.com/s?k=laptop',t:{ar:'حواسيب محمولة للدراسة والعمل',en:'Laptops for study and work',fr:'Ordinateurs portables études & travail',pt:'Notebooks para estudo e trabalho'}},
+  {id:'p5',store:'ebay',cat:'phones',url:'https://www.ebay.com/sch/i.html?_nkw=refurbished+smartphone',t:{ar:'هواتف ذكية مُجدَّدة بضمان',en:'Refurbished smartphones',fr:'Smartphones reconditionnés',pt:'Smartphones recondicionados'}},
+  {id:'p6',store:'aliexpress',cat:'fashion',url:'https://www.aliexpress.com/w/wholesale-smart-watch.html',t:{ar:'ساعات ذكية بأسعار مناسبة',en:'Affordable smartwatches',fr:'Montres connectées abordables',pt:'Smartwatches acessíveis'}},
+  {id:'p7',store:'amazon',cat:'home',url:'https://www.amazon.com/s?k=air+fryer',t:{ar:'قلايات هوائية',en:'Air fryers',fr:'Friteuses sans huile',pt:'Air fryers'}},
+  {id:'p8',store:'temu',cat:'kids',hot:1,url:'https://www.temu.com/search_result.html?search_key=educational%20toys',t:{ar:'ألعاب تعليمية للأطفال',en:'Educational toys for kids',fr:'Jouets éducatifs',pt:'Brinquedos educativos'}},
+  {id:'p9',store:'amazon',cat:'beauty',url:'https://www.amazon.com/s?k=skin+care+set',t:{ar:'مجموعات العناية بالبشرة',en:'Skin-care sets',fr:'Coffrets soins de la peau',pt:'Kits de cuidados com a pele'}},
+  {id:'p10',store:'aliexpress',cat:'tools',url:'https://www.aliexpress.com/w/wholesale-electric-screwdriver.html',t:{ar:'مفكات كهربائية وعدّة صيانة',en:'Electric screwdrivers & repair kits',fr:'Tournevis électriques & kits',pt:'Parafusadeiras e kits de reparo'}},
+  {id:'p11',store:'ebay',cat:'auto',url:'https://www.ebay.com/sch/i.html?_nkw=car+dash+cam',t:{ar:'كاميرات السيارة',en:'Car dash cams',fr:'Caméras embarquées',pt:'Câmeras veiculares'}},
+  {id:'p12',store:'amazon',cat:'sports',url:'https://www.amazon.com/s?k=adjustable+dumbbells',t:{ar:'أوزان قابلة للتعديل',en:'Adjustable dumbbells',fr:'Haltères réglables',pt:'Halteres ajustáveis'}},
+  {id:'p13',store:'temu',cat:'fashion',url:'https://www.temu.com/search_result.html?search_key=handbag',t:{ar:'حقائب يد',en:'Handbags',fr:'Sacs à main',pt:'Bolsas'}},
+  {id:'p14',store:'amazon',cat:'electronics',url:'https://www.amazon.com/s?k=power+bank',t:{ar:'شواحن متنقلة (باور بانك)',en:'Power banks',fr:'Batteries externes',pt:'Power banks'}},
+  {id:'p15',store:'aliexpress',cat:'computers',url:'https://www.aliexpress.com/w/wholesale-mechanical-keyboard.html',t:{ar:'لوحات مفاتيح ميكانيكية',en:'Mechanical keyboards',fr:'Claviers mécaniques',pt:'Teclados mecânicos'}},
+  {id:'p16',store:'ebay',cat:'sports',url:'https://www.ebay.com/sch/i.html?_nkw=camping+tent',t:{ar:'خيام ومعدات تخييم',en:'Tents & camping gear',fr:'Tentes & camping',pt:'Barracas e camping'}}
+];
+
+/* ===================================================================== */
+const T = {
+ar:{dir:'rtl',search:'ابحث عن منتج أو متجر…',go:'بحث',
+ tabs:{home:'الرئيسية',deals:'العروض',stores:'المتاجر',coupons:'كوبونات وتخفيضات',about:'كيف نعمل'},
+ disc:'قد نحصل على عمولة عند الشراء عبر روابطنا، دون أي تكلفة إضافية عليك.',discMore:'اعرف المزيد',
+ hTitle:'أفضل منتجات <em>المتاجر العالمية</em> في مكان واحد',hSub:'نختار لك من أكبر متاجر الإنترنت في العالم، ونوصلك بضغطة واحدة إلى صفحة المنتج في المتجر الأصلي. تشتري من المتجر مباشرة وبالسعر نفسه.',
+ hCta:'تصفّح العروض',hCta2:'المتاجر',trust:['الشراء يتم من المتجر الأصلي مباشرة','لا تسجيل ولا رسوم','بأربع لغات'],
+ tCats:'تسوّق حسب القسم',tHot:'الأكثر رواجًا',tAll:'كل العروض ←',tStores:'المتاجر الشريكة',tAllStores:'كل المتاجر ←',
+ tHow:'كيف تعمل وصلة؟',steps:[['اختر المنتج','تصفّح الأقسام أو ابحث، وقارن بين المتاجر.'],['انتقل إلى المتجر','زر «اذهب إلى المتجر» يفتح صفحة المنتج في المتجر الأصلي.'],['اشترِ بأمان','الدفع والشحن والضمان كلها لدى المتجر نفسه، وبنفس السعر.']],
+ bTitle:'لا تفوّت أي عرض',bText:'انضم إلى قناتنا لتصلك أفضل العروض يوميًا.',
+ dTitle:'كل العروض',allCats:'كل الأقسام',allStores:'كل المتاجر',sort:{hot:'الأكثر رواجًا',new:'الأحدث',az:'الاسم'},count:n=>n+' منتج',
+ buy:'اذهب إلى المتجر',view:'التفاصيل',at:s=>'في '+s,seePrice:'السعر في المتجر',hot:'رائج',newB:'جديد',
+ sTitle:'المتاجر',storeDeals:'عروض المتجر اليومية',storeItems:n=>n+' منتج مختار',visit:'زيارة المتجر',browse:'منتجاته هنا',
+ cTitle:'كوبونات وتخفيضات',cIntro:'انسخ الكود ثم أكمل الشراء في المتجر. وصفحات العروض اليومية في المتاجر الكبرى تتجدد باستمرار.',copy:'نسخ',copied:'تم نسخ الكود',dailyDeals:'العروض اليومية',openDeals:'افتح صفحة العروض',
+ fTitle:'المفضلة',favEmpty:'لم تضف منتجات إلى المفضلة بعد. اضغط ♥ على أي منتج.',empty:'لا توجد منتجات مطابقة.',
+ share:'مشاركة',whats:'واتساب',copyLink:'نسخ الرابط',linkCopied:'تم نسخ الرابط',
+ mNote:'السعر والتوفر والشحن يحددها المتجر وقد تتغير. نحصل على عمولة إن اشتريت عبر هذا الرابط.',
+ fAbout:'وصلة منصة تجمع لك المنتجات والعروض من أشهر متاجر الإنترنت في العالم، وتوصلك إليها مباشرة.',fExplore:'تصفّح',fInfo:'معلومات',
+ privacyL:'الخصوصية',aboutL:'كيف نعمل والإفصاح',contact:'تواصل معنا',
+ legal:'وصلة منصة مستقلة غير تابعة لأي من المتاجر المذكورة. أسماء المتاجر علامات تجارية لأصحابها. بصفتنا شريكًا في برامج التسويق بالعمولة، نحصل على عمولة من المشتريات المؤهلة.',
+ about:`<h2>كيف تعمل وصلة؟</h2><p>وصلة منصة مستقلة تختار منتجات وعروضًا من متاجر عالمية، وعندما تضغط «اذهب إلى المتجر» تنتقل إلى صفحة المنتج في المتجر الأصلي، فتشتري منه مباشرة.</p><h3>الإفصاح عن العمولة</h3><p>بعض الروابط في الموقع روابط تسويق بالعمولة: إذا اشتريت عبرها قد نحصل على عمولة صغيرة من المتجر، <b>دون أي زيادة في السعر عليك</b>. هذا ما يتيح لنا تشغيل المنصة مجانًا.</p><h3>الأسعار</h3><p>الأسعار والتوفر وتكاليف الشحن يحددها المتجر وقد تتغير في أي وقت. السعر الظاهر في صفحة المتجر وقت الشراء هو المعتمد.</p><h3>الطلبات والضمان</h3><p>الدفع والشحن والإرجاع والضمان كلها لدى المتجر الذي اشتريت منه، فتواصل معه مباشرة بشأن طلبك.</p>`,
+ privacy:`<h2>الخصوصية</h2><p>لا نطلب منك التسجيل ولا نجمع بياناتك الشخصية. المفضلة واللغة تُحفظ في متصفحك فقط.</p><p>عند انتقالك إلى متجر عبر رابط تسويق، قد يضع المتجر أو شبكة التسويق ملفات تعريف (كوكيز) لاحتساب العمولة، وفق سياسة الخصوصية الخاصة بهم.</p>`},
+en:{dir:'ltr',search:'Search for a product or store…',go:'Search',
+ tabs:{home:'Home',deals:'Deals',stores:'Stores',coupons:'Coupons & sales',about:'How it works'},
+ disc:'We may earn a commission when you buy through our links, at no extra cost to you.',discMore:'Learn more',
+ hTitle:'The best of the <em>world’s top stores</em>, in one place',hSub:'We pick products from the biggest online stores in the world and take you to the product page on the original store in one click. You buy directly from the store, at the same price.',
+ hCta:'Browse deals',hCta2:'Stores',trust:['You buy directly from the original store','No sign-up, no fees','In four languages'],
+ tCats:'Shop by category',tHot:'Trending now',tAll:'All deals →',tStores:'Partner stores',tAllStores:'All stores →',
+ tHow:'How Wasla works',steps:[['Pick a product','Browse categories or search, and compare stores.'],['Go to the store','“Go to store” opens the product page on the original store.'],['Buy safely','Payment, shipping and warranty are handled by the store, at the same price.']],
+ bTitle:'Never miss a deal',bText:'Join our channel and get the best deals every day.',
+ dTitle:'All deals',allCats:'All categories',allStores:'All stores',sort:{hot:'Trending',new:'Newest',az:'Name'},count:n=>n+' products',
+ buy:'Go to store',view:'Details',at:s=>'at '+s,seePrice:'See price at store',hot:'Hot',newB:'New',
+ sTitle:'Stores',storeDeals:'Today’s deals',storeItems:n=>n+' picks',visit:'Visit store',browse:'Its products here',
+ cTitle:'Coupons & sales',cIntro:'Copy the code, then finish your purchase on the store. The big stores’ daily-deals pages are refreshed constantly.',copy:'Copy',copied:'Code copied',dailyDeals:'Daily deals',openDeals:'Open deals page',
+ fTitle:'Favorites',favEmpty:'No favorites yet. Tap ♥ on any product.',empty:'No matching products.',
+ share:'Share',whats:'WhatsApp',copyLink:'Copy link',linkCopied:'Link copied',
+ mNote:'Price, availability and shipping are set by the store and may change. We earn a commission if you buy through this link.',
+ fAbout:'Wasla brings together products and deals from the world’s best-known online stores and takes you straight to them.',fExplore:'Explore',fInfo:'Information',
+ privacyL:'Privacy',aboutL:'How it works & disclosure',contact:'Contact us',
+ legal:'Wasla is an independent platform, not affiliated with any of the stores listed. Store names are trademarks of their owners. As a participant in affiliate programs, we earn from qualifying purchases.',
+ about:`<h2>How Wasla works</h2><p>Wasla is an independent platform that selects products and deals from global stores. When you tap “Go to store”, you land on the product page of the original store and buy from it directly.</p><h3>Affiliate disclosure</h3><p>Some links on this site are affiliate links: if you buy through them we may earn a small commission from the store, <b>at no extra cost to you</b>. This keeps the platform free.</p><h3>Prices</h3><p>Prices, availability and shipping costs are set by the store and can change at any time. The price shown on the store at checkout applies.</p><h3>Orders & warranty</h3><p>Payment, shipping, returns and warranty are handled by the store you bought from; contact them directly about your order.</p>`,
+ privacy:`<h2>Privacy</h2><p>We don’t ask you to sign up and we don’t collect personal data. Favorites and language are saved in your browser only.</p><p>When you go to a store through an affiliate link, the store or affiliate network may set cookies to attribute the commission, under their own privacy policy.</p>`},
+fr:{dir:'ltr',search:'Rechercher un produit ou une boutique…',go:'Rechercher',
+ tabs:{home:'Accueil',deals:'Bons plans',stores:'Boutiques',coupons:'Codes promo & soldes',about:'Comment ça marche'},
+ disc:'Nous pouvons percevoir une commission sur les achats via nos liens, sans surcoût pour vous.',discMore:'En savoir plus',
+ hTitle:'Le meilleur des <em>grandes boutiques du monde</em>, au même endroit',hSub:'Nous sélectionnons des produits des plus grandes boutiques en ligne et vous emmenons en un clic sur la page du produit, chez le vendeur d’origine. Vous achetez directement, au même prix.',
+ hCta:'Voir les bons plans',hCta2:'Boutiques',trust:['Achat direct chez la boutique d’origine','Sans inscription ni frais','En quatre langues'],
+ tCats:'Acheter par catégorie',tHot:'Tendances',tAll:'Tous les bons plans →',tStores:'Boutiques partenaires',tAllStores:'Toutes les boutiques →',
+ tHow:'Comment fonctionne Wasla',steps:[['Choisissez un produit','Parcourez les catégories ou cherchez, et comparez.'],['Allez sur la boutique','« Aller à la boutique » ouvre la page du produit chez le vendeur.'],['Achetez en confiance','Paiement, livraison et garantie sont gérés par la boutique, au même prix.']],
+ bTitle:'Ne ratez aucun bon plan',bText:'Rejoignez notre chaîne et recevez les meilleures offres chaque jour.',
+ dTitle:'Tous les bons plans',allCats:'Toutes les catégories',allStores:'Toutes les boutiques',sort:{hot:'Tendances',new:'Plus récents',az:'Nom'},count:n=>n+' produits',
+ buy:'Aller à la boutique',view:'Détails',at:s=>'chez '+s,seePrice:'Voir le prix',hot:'Top',newB:'Nouveau',
+ sTitle:'Boutiques',storeDeals:'Offres du jour',storeItems:n=>n+' sélections',visit:'Visiter',browse:'Ses produits ici',
+ cTitle:'Codes promo & soldes',cIntro:'Copiez le code puis finalisez l’achat sur la boutique. Les pages « offres du jour » des grandes boutiques sont mises à jour en continu.',copy:'Copier',copied:'Code copié',dailyDeals:'Offres du jour',openDeals:'Ouvrir les offres',
+ fTitle:'Favoris',favEmpty:'Aucun favori pour l’instant. Touchez ♥ sur un produit.',empty:'Aucun produit correspondant.',
+ share:'Partager',whats:'WhatsApp',copyLink:'Copier le lien',linkCopied:'Lien copié',
+ mNote:'Le prix, la disponibilité et la livraison sont fixés par la boutique et peuvent changer. Nous percevons une commission si vous achetez via ce lien.',
+ fAbout:'Wasla rassemble les produits et bons plans des boutiques en ligne les plus connues au monde et vous y emmène directement.',fExplore:'Explorer',fInfo:'Informations',
+ privacyL:'Confidentialité',aboutL:'Fonctionnement & transparence',contact:'Nous contacter',
+ legal:'Wasla est une plateforme indépendante, non affiliée aux boutiques citées. Les noms des boutiques sont des marques de leurs propriétaires. En tant que partenaire de programmes d’affiliation, nous percevons une commission sur les achats éligibles.',
+ about:`<h2>Comment fonctionne Wasla</h2><p>Wasla est une plateforme indépendante qui sélectionne des produits et des offres de boutiques internationales. En touchant « Aller à la boutique », vous arrivez sur la page du produit chez le vendeur d’origine et achetez directement chez lui.</p><h3>Transparence sur l’affiliation</h3><p>Certains liens sont des liens d’affiliation : si vous achetez via ces liens, nous pouvons percevoir une petite commission, <b>sans aucun surcoût pour vous</b>. C’est ce qui permet à la plateforme de rester gratuite.</p><h3>Prix</h3><p>Les prix, la disponibilité et les frais de livraison sont fixés par la boutique et peuvent changer à tout moment.</p><h3>Commandes & garantie</h3><p>Paiement, livraison, retours et garantie sont gérés par la boutique où vous avez acheté.</p>`,
+ privacy:`<h2>Confidentialité</h2><p>Aucune inscription, aucune donnée personnelle collectée. Vos favoris et votre langue sont enregistrés uniquement dans votre navigateur.</p><p>Quand vous allez sur une boutique via un lien d’affiliation, la boutique ou le réseau d’affiliation peut déposer des cookies pour attribuer la commission, selon sa propre politique.</p>`},
+pt:{dir:'ltr',search:'Procure um produto ou loja…',go:'Buscar',
+ tabs:{home:'Início',deals:'Ofertas',stores:'Lojas',coupons:'Cupons e promoções',about:'Como funciona'},
+ disc:'Podemos receber uma comissão quando você compra pelos nossos links, sem custo extra para você.',discMore:'Saiba mais',
+ hTitle:'O melhor das <em>maiores lojas do mundo</em>, num só lugar',hSub:'Selecionamos produtos das maiores lojas online do mundo e levamos você em um clique à página do produto na loja original. Você compra direto da loja, pelo mesmo preço.',
+ hCta:'Ver ofertas',hCta2:'Lojas',trust:['Compra direto na loja original','Sem cadastro nem taxas','Em quatro idiomas'],
+ tCats:'Compre por categoria',tHot:'Em alta',tAll:'Todas as ofertas →',tStores:'Lojas parceiras',tAllStores:'Todas as lojas →',
+ tHow:'Como a Wasla funciona',steps:[['Escolha o produto','Navegue pelas categorias ou busque, e compare lojas.'],['Vá para a loja','“Ir para a loja” abre a página do produto na loja original.'],['Compre com segurança','Pagamento, entrega e garantia ficam com a loja, pelo mesmo preço.']],
+ bTitle:'Não perca nenhuma oferta',bText:'Entre no nosso canal e receba as melhores ofertas todos os dias.',
+ dTitle:'Todas as ofertas',allCats:'Todas as categorias',allStores:'Todas as lojas',sort:{hot:'Em alta',new:'Mais recentes',az:'Nome'},count:n=>n+' produtos',
+ buy:'Ir para a loja',view:'Detalhes',at:s=>'na '+s,seePrice:'Ver preço na loja',hot:'Em alta',newB:'Novo',
+ sTitle:'Lojas',storeDeals:'Ofertas do dia',storeItems:n=>n+' seleções',visit:'Visitar loja',browse:'Produtos aqui',
+ cTitle:'Cupons e promoções',cIntro:'Copie o código e finalize a compra na loja. As páginas de ofertas do dia das grandes lojas são atualizadas o tempo todo.',copy:'Copiar',copied:'Código copiado',dailyDeals:'Ofertas do dia',openDeals:'Abrir ofertas',
+ fTitle:'Favoritos',favEmpty:'Nenhum favorito ainda. Toque ♥ em um produto.',empty:'Nenhum produto encontrado.',
+ share:'Compartilhar',whats:'WhatsApp',copyLink:'Copiar link',linkCopied:'Link copiado',
+ mNote:'Preço, disponibilidade e frete são definidos pela loja e podem mudar. Recebemos uma comissão se você comprar por este link.',
+ fAbout:'A Wasla reúne produtos e ofertas das lojas online mais conhecidas do mundo e leva você direto até elas.',fExplore:'Explorar',fInfo:'Informações',
+ privacyL:'Privacidade',aboutL:'Como funciona e transparência',contact:'Fale conosco',
+ legal:'A Wasla é uma plataforma independente, sem vínculo com as lojas citadas. Os nomes das lojas são marcas de seus donos. Como participante de programas de afiliados, recebemos comissão por compras qualificadas.',
+ about:`<h2>Como a Wasla funciona</h2><p>A Wasla é uma plataforma independente que seleciona produtos e ofertas de lojas internacionais. Ao tocar em “Ir para a loja”, você chega à página do produto na loja original e compra direto dela.</p><h3>Transparência sobre afiliados</h3><p>Alguns links são links de afiliado: se você comprar por eles, podemos receber uma pequena comissão da loja, <b>sem custo extra para você</b>. É isso que mantém a plataforma gratuita.</p><h3>Preços</h3><p>Preços, disponibilidade e frete são definidos pela loja e podem mudar a qualquer momento.</p><h3>Pedidos e garantia</h3><p>Pagamento, entrega, devoluções e garantia são responsabilidade da loja onde você comprou.</p>`,
+ privacy:`<h2>Privacidade</h2><p>Não pedimos cadastro nem coletamos dados pessoais. Favoritos e idioma ficam salvos apenas no seu navegador.</p><p>Ao ir para uma loja por um link de afiliado, a loja ou a rede de afiliados pode usar cookies para atribuir a comissão, conforme a política deles.</p>`}
+};
+
+/* ===================================================================== */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=localStorage.getItem('wasla-lang')||((navigator.language||'').slice(0,2)) ;if(!T[L])L='en';
+let STORES={...DEFAULT_STORES},PRODUCTS=SAMPLE.slice(),COUPONS=[];
+let FAV=new Set(JSON.parse(localStorage.getItem('wasla-fav')||'[]'));
+const S={cat:'',store:'',sort:'hot',q:''};
+const t=()=>T[L];
+const tx=o=>o?(o[L]||o.en||o.ar||Object.values(o)[0]||''):'';
+const store=k=>STORES[k]||{name:k,color:'#6b7a8c',home:'#'};
+function affUrl(p){/* adds the store's tracking parameter when the store uses one */
+  const s=STORES[p.store];if(!s||!s.param||!s.id||!p.url)return p.url;
+  try{const u=new URL(p.url);if(!u.searchParams.has(s.param))u.searchParams.set(s.param,s.id);return u.toString()}catch(e){return p.url}}
+const outAttrs='target="_blank" rel="sponsored nofollow noopener"';
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',1800)}
+
+function thumb(p){const c=CATS[p.cat]||{i:'🛍️',bg:'#eef2f7'};
+  return p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span aria-hidden="true">${c.i}</span>`}
+function priceHTML(p){const tt=t();if(!p.price)return `<div class="price"><small>${tt.seePrice}</small></div>`;
+  return `<div class="price"><b>${esc(p.price)}</b>${p.old?`<s>${esc(p.old)}</s>`:''}</div>`}
+function card(p){const s=store(p.store),c=CATS[p.cat]||{bg:'#eef2f7'},tt=t(),isNew=p.added&&(Date.now()-Date.parse(p.added))<7*864e5,off=p.off?`<span class="bd off">-${esc(p.off)}%</span>`:'';
+  return `<article class="card"><div class="thumb" style="background:${c.bg}" data-open="${esc(p.id)}">${thumb(p)}
+    <div class="badges">${p.hot?`<span class="bd hot">🔥 ${tt.hot}</span>`:''}${isNew?`<span class="bd new">${tt.newB}</span>`:''}${off}</div></div>
+    <button class="heart${FAV.has(p.id)?' on':''}" data-fav="${esc(p.id)}" aria-label="♥">${FAV.has(p.id)?'♥':'♡'}</button>
+    <div class="cb"><span class="store"><i style="background:${s.color}"></i>${esc(s.name)}</span>
+    <h3 data-open="${esc(p.id)}">${esc(tx(p.t))}</h3>${priceHTML(p)}
+    <div class="go"><a href="${esc(affUrl(p))}" ${outAttrs}>${tt.buy} ↗</a><button type="button" data-wa="${esc(p.id)}" aria-label="WhatsApp" title="WhatsApp">✆</button></div></div></article>`}
+const grid=(L2,emptyMsg)=>L2.length?L2.map(card).join(''):`<div class="empty">${emptyMsg||t().empty}</div>`;
+
+function list(){const q=S.q.trim().toLowerCase();
+  let L2=PRODUCTS.filter(p=>(!S.cat||p.cat===S.cat)&&(!S.store||p.store===S.store)&&(!q||[tx(p.t),...Object.values(p.t||{}),store(p.store).name,tx(CATS[p.cat]||{})].join(' ').toLowerCase().includes(q)));
+  if(S.sort==='hot')L2.sort((a,b)=>(b.hot?1:0)-(a.hot?1:0));
+  if(S.sort==='new')L2.sort((a,b)=>String(b.added||'').localeCompare(String(a.added||'')));
+  if(S.sort==='az')L2.sort((a,b)=>tx(a.t).localeCompare(tx(b.t),L));
+  return L2}
+
+function renderStatic(){const tt=t();document.querySelectorAll('.bn').forEach(x=>x.textContent=SITE.name);document.title=SITE.name+' — '+tt.tabs.deals;document.documentElement.lang=L;document.documentElement.dir=tt.dir;$('lang').value=L;
+  $('discTop').innerHTML=`${tt.disc} <a href="#/about">${tt.discMore}</a>`;$('q').placeholder=tt.search;$('qBtn').textContent=tt.go;
+  $('tabs').innerHTML=Object.entries(tt.tabs).map(([k,v])=>`<a href="#/${k==='home'?'':k}" data-t="${k}">${v}</a>`).join('');
+  $('hTitle').innerHTML=tt.hTitle;$('hSub').textContent=tt.hSub;$('hCta').textContent=tt.hCta;$('hCta2').textContent=tt.hCta2;
+  $('hTrust').innerHTML=tt.trust.map(x=>`<span>${x}</span>`).join('');
+  $('mosaic').innerHTML=Object.entries(CATS).slice(0,6).map(([k,c])=>`<a href="#/deals?cat=${k}" style="background:${c.bg}" title="${esc(tx(c))}">${c.i}</a>`).join('');
+  $('tCats').textContent=tt.tCats;$('tHot').textContent=tt.tHot;$('tAll').textContent=tt.tAll;$('tStores').textContent=tt.tStores;$('tAllStores').textContent=tt.tAllStores;$('tHow').textContent=tt.tHow;
+  $('homeCats').innerHTML=Object.entries(CATS).map(([k,c])=>`<a class="cat" href="#/deals?cat=${k}"><span>${c.i}</span>${esc(tx(c))}</a>`).join('');
+  $('steps').innerHTML=tt.steps.map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join('');
+  $('bTitle').textContent=tt.bTitle;$('bText').textContent=tt.bText;
+  $('bActs').innerHTML=(SITE.whatsapp?`<a href="${esc(SITE.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`:'')+(SITE.telegram?`<a href="${esc(SITE.telegram)}" target="_blank" rel="noopener">Telegram</a>`:'')+`<a href="#/deals">${tt.hCta}</a>`;
+  $('dTitle').textContent=tt.dTitle;$('sTitle').textContent=tt.sTitle;$('cTitle').textContent=tt.cTitle;$('cIntro').textContent=tt.cIntro;$('fTitle').textContent=tt.fTitle;
+  $('dSort').innerHTML=Object.entries(tt.sort).map(([k,v])=>`<option value="${k}"${k===S.sort?' selected':''}>${v}</option>`).join('');
+  $('dStore').innerHTML=`<option value="">${tt.allStores}</option>`+Object.entries(STORES).map(([k,s])=>`<option value="${k}"${k===S.store?' selected':''}>${esc(s.name)}</option>`).join('');
+  $('about').innerHTML=tt.about;$('privacy').innerHTML=tt.privacy;
+  $('fAbout').textContent=tt.fAbout;$('fExplore').textContent=tt.fExplore;$('fInfo').textContent=tt.fInfo;
+  $('fLinks1').innerHTML=['deals','stores','coupons'].map(k=>`<a href="#/${k}">${tt.tabs[k]}</a>`).join('')+`<a href="#/favorites">${tt.fTitle}</a>`;
+  $('fLinks2').innerHTML=`<a href="#/about">${tt.aboutL}</a><a href="#/privacy">${tt.privacyL}</a>${SITE.email?`<a href="mailto:${esc(SITE.email)}">${tt.contact}</a>`:''}`;
+  $('fLegal').textContent='© '+new Date().getFullYear()+' '+SITE.name+' — '+tt.legal;}
+
+function renderDynamic(){const tt=t();
+  $('homeHot').innerHTML=grid(PRODUCTS.filter(p=>p.hot).concat(PRODUCTS.filter(p=>!p.hot)).slice(0,8));
+  const storeCard=(k,s)=>{const n=PRODUCTS.filter(p=>p.store===k).length;return `<div class="st" style="--c:${s.color}"><h3>${esc(s.name)}</h3><p>${tt.storeItems(n)}</p>
+    <div class="row"><a href="#/deals?store=${k}">${tt.browse}</a><a class="p" href="${esc(affUrl({store:k,url:s.deals||s.home}))}" ${outAttrs}>${tt.storeDeals} ↗</a></div></div>`};
+  $('homeStores').innerHTML=Object.entries(STORES).slice(0,4).map(([k,s])=>storeCard(k,s)).join('');
+  $('sGrid').innerHTML=Object.entries(STORES).map(([k,s])=>storeCard(k,s)).join('');
+  $('dCats').innerHTML=`<button class="chip${!S.cat?' on':''}" data-cat="">${tt.allCats}</button>`+Object.entries(CATS).map(([k,c])=>`<button class="chip${S.cat===k?' on':''}" data-cat="${k}">${c.i} ${esc(tx(c))}</button>`).join('');
+  const L2=list();$('dGrid').innerHTML=grid(L2);$('dCount').textContent=tt.count(L2.length);
+  $('cGrid').innerHTML=COUPONS.map(c=>{const s=store(c.store);return `<div class="cp" style="--c:${s.color}"><div class="l">${esc(c.off||s.name)}</div><div class="r"><h3>${esc(tx(c.t))}</h3><p>${esc(s.name)}${c.ends?' · ⏳ '+esc(c.ends):''}</p>
+      <div class="code"><span>${esc(c.code)}</span><button type="button" data-code="${esc(c.code)}" data-url="${esc(affUrl({store:c.store,url:c.url||s.home}))}">${tt.copy}</button></div></div></div>`}).join('')
+    +Object.entries(STORES).map(([k,s])=>`<div class="cp" style="--c:${s.color}"><div class="l">${esc(s.name)}</div><div class="r"><h3>${tt.dailyDeals}</h3><p>${esc(s.name)}</p><a class="cta" style="padding:9px 14px;font-size:14px;justify-content:center" href="${esc(affUrl({store:k,url:s.deals||s.home}))}" ${outAttrs}>${tt.openDeals} ↗</a></div></div>`).join('');
+  $('fGrid').innerHTML=grid(PRODUCTS.filter(p=>FAV.has(p.id)),tt.favEmpty);
+  $('favN').hidden=!FAV.size;$('favN').textContent=FAV.size;}
+
+function openProduct(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const tt=t(),s=store(p.store),c=CATS[p.cat]||{bg:'#eef2f7'};
+  const share=location.href.split('#')[0]+'#/p/'+encodeURIComponent(id);
+  $('md').innerHTML=`<div class="thumb" style="background:${c.bg}">${thumb(p)}</div><div class="in">
+   <span class="store"><i style="background:${s.color}"></i>${esc(s.name)} · ${esc(tx(c))}</span>
+   <h2>${esc(tx(p.t))}</h2>${p.d?`<p>${esc(tx(p.d))}</p>`:''}${priceHTML(p)}
+   <a class="buy" href="${esc(affUrl(p))}" ${outAttrs}>${tt.buy} ${tt.at(esc(s.name))} ↗</a>
+   <div class="share"><a href="https://wa.me/?text=${encodeURIComponent(tx(p.t)+' — '+share)}" target="_blank" rel="noopener">✆ ${tt.whats}</a><button type="button" data-copy="${esc(share)}">${tt.copyLink}</button><button type="button" data-fav="${esc(p.id)}">${FAV.has(p.id)?'♥':'♡'}</button></div>
+   <small class="note">${tt.mNote}</small></div>`;
+  if(!$('dlg').open)$('dlg').showModal()}
+
+function route(){const h=location.hash.replace(/^#\/?/,''),[path,qs]=h.split('?'),parts=path.split('/'),page=parts[0]||'home';
+  const prm=new URLSearchParams(qs||'');
+  if(page==='p'){if(!document.querySelector('.page.on'))show('home');openProduct(decodeURIComponent(parts[1]||''));return}
+  if(page==='deals'){S.cat=prm.get('cat')||'';S.store=prm.get('store')||'';if(prm.has('q')){S.q=prm.get('q');$('q').value=S.q}$('dStore').value=S.store;renderDynamic()}
+  show(['home','deals','stores','coupons','favorites','about','privacy'].includes(page)?page:'home')}
+function show(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===page));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===page));scrollTo({top:0})}
+
+document.addEventListener('click',async e=>{
+  const f=e.target.closest('[data-fav]');if(f){const id=f.dataset.fav;FAV.has(id)?FAV.delete(id):FAV.add(id);localStorage.setItem('wasla-fav',JSON.stringify([...FAV]));renderDynamic();if($('dlg').open)openProduct(id);return}
+  const o=e.target.closest('[data-open]');if(o){const h='#/p/'+encodeURIComponent(o.dataset.open);if(location.hash===h)openProduct(o.dataset.open);else location.hash=h;return}
+  const w=e.target.closest('[data-wa]');if(w){const p=PRODUCTS.find(x=>x.id===w.dataset.wa);const share=location.href.split('#')[0]+'#/p/'+encodeURIComponent(p.id);open('https://wa.me/?text='+encodeURIComponent(tx(p.t)+' — '+share),'_blank','noopener');return}
+  const ch=e.target.closest('[data-cat]');if(ch){location.hash='#/deals'+(ch.dataset.cat?'?cat='+ch.dataset.cat:'')+(S.store?(ch.dataset.cat?'&':'?')+'store='+S.store:'');return}
+  const cd=e.target.closest('[data-code]');if(cd){try{await navigator.clipboard.writeText(cd.dataset.code)}catch(x){}toast(t().copied);setTimeout(()=>open(cd.dataset.url,'_blank','noopener'),500);return}
+  const cp=e.target.closest('[data-copy]');if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy)}catch(x){}toast(t().linkCopied);return}
+});
+$('dlgX').onclick=()=>{$('dlg').close()};
+$('dlg').addEventListener('close',()=>{if(location.hash.startsWith('#/p/'))history.replaceState(null,'',document.querySelector('.page.on')?.dataset.p==='home'?'#/':'#/'+document.querySelector('.page.on').dataset.p)});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('lang').onchange=()=>{L=$('lang').value;localStorage.setItem('wasla-lang',L);renderStatic();renderDynamic();route()};
+$('favBtn').onclick=()=>{location.hash='#/favorites'};
+$('sf').addEventListener('submit',e=>{e.preventDefault();S.q=$('q').value;location.hash='#/deals?q='+encodeURIComponent(S.q);renderDynamic()});
+$('q').addEventListener('input',()=>{S.q=$('q').value;if(document.querySelector('.page.on')?.dataset.p==='deals')renderDynamic()});
+$('dStore').onchange=()=>{S.store=$('dStore').value;location.hash='#/deals?'+(S.cat?'cat='+S.cat+'&':'')+(S.store?'store='+S.store:'')};
+$('dSort').onchange=()=>{S.sort=$('dSort').value;renderDynamic()};
+addEventListener('hashchange',route);
+
+/* data.json (made with admin.html) replaces the sample data when present */
+(async()=>{
+  try{let d=null;
+    if(/[?&]draft=1/.test(location.search)){try{d=JSON.parse(localStorage.getItem('wasla-draft')||'null')}catch(e){}}
+    if(!d){const r=await fetch('data.json',{cache:'no-store'});if(r.ok)d=await r.json()}
+    if(d){
+    if(d.site)Object.assign(SITE,d.site);if(d.stores)STORES=d.stores;if(Array.isArray(d.products))PRODUCTS=d.products;if(Array.isArray(d.coupons))COUPONS=d.coupons}}catch(e){}
+  renderStatic();renderDynamic();route();
+})();
+</script>
+</body>
+</html>
