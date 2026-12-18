@@ -75,7 +75,8 @@ section{padding:34px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.2s;position:relative}
 .card:hover{box-shadow:var(--sh);transform:translateY(-2px)}
 .thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:56px;position:relative;cursor:pointer}
-.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.thumb img{width:100%;height:100%;object-fit:contain;background:#fff;padding:8px;position:absolute;inset:0}
+.thumb{overflow:hidden}
 .badges{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;flex-wrap:wrap}
 .bd{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#fff;color:var(--ink)}
 .bd.hot{background:var(--hot);color:#fff}.bd.new{background:var(--ok);color:#fff}.bd.off{background:var(--gold);color:var(--ink)}
@@ -273,12 +274,12 @@ const SITE = {
    full tracking link (AliExpress Portals, Temu, Admitad, Awin...), paste that
    tracking link directly as the product url and leave id empty. */
 const DEFAULT_STORES = {
-  amazon:     {name:'Amazon',     color:'#ff9900', home:'https://www.amazon.com/',  deals:'https://www.amazon.com/deals', param:'tag', id:''},
-  aliexpress: {name:'AliExpress', color:'#e62e04', home:'https://www.aliexpress.com/', deals:'https://www.aliexpress.com/', param:'', id:''},
-  temu:       {name:'Temu',       color:'#fb7701', home:'https://www.temu.com/', deals:'https://www.temu.com/', param:'', id:''},
-  ebay:       {name:'eBay',       color:'#0064d2', home:'https://www.ebay.com/', deals:'https://www.ebay.com/deals', param:'', id:''},
-  noon:       {name:'noon',       color:'#e6c300', home:'https://www.noon.com/', deals:'https://www.noon.com/', param:'', id:''},
-  jumia:      {name:'Jumia',      color:'#f68b1e', home:'https://www.jumia.com/', deals:'https://www.jumia.com/', param:'', id:''}
+  amazon:     {name:'Amazon',     color:'#ff9900', home:'https://www.amazon.com/',  deals:'https://www.amazon.com/deals', param:'tag', id:'', images:false},
+  aliexpress: {name:'AliExpress', color:'#e62e04', home:'https://www.aliexpress.com/', deals:'https://www.aliexpress.com/', param:'', id:'', images:false},
+  temu:       {name:'Temu',       color:'#fb7701', home:'https://www.temu.com/', deals:'https://www.temu.com/', param:'', id:'', images:false},
+  ebay:       {name:'eBay',       color:'#0064d2', home:'https://www.ebay.com/', deals:'https://www.ebay.com/deals', param:'', id:'', images:false},
+  noon:       {name:'noon',       color:'#e6c300', home:'https://www.noon.com/', deals:'https://www.noon.com/', param:'', id:'', images:false},
+  jumia:      {name:'Jumia',      color:'#f68b1e', home:'https://www.jumia.com/', deals:'https://www.jumia.com/', param:'', id:'', images:false}
 };
 
 const CATS = {
@@ -295,7 +296,10 @@ const CATS = {
 };
 
 /* Sample entries: each links to a store's search results for that kind of
-   product. Replace them with your own picks and affiliate links (admin.html). */
+   product. Replace them with your own picks and affiliate links (admin.html).
+   Images: set "img" on a product (an image URL from the store's affiliate
+   tools, or a file you upload, e.g. images/headphones.jpg) and turn on
+   "images" for that store once its program allows using its images. */
 const SAMPLE = [
   {id:'p1',store:'amazon',cat:'electronics',hot:1,url:'https://www.amazon.com/s?k=wireless+earbuds',t:{ar:'سماعات لاسلكية بعزل الضوضاء',en:'Noise-cancelling wireless earbuds',fr:'Écouteurs sans fil à réduction de bruit',pt:'Fones sem fio com cancelamento de ruído'}},
   {id:'p2',store:'aliexpress',cat:'phones',hot:1,url:'https://www.aliexpress.com/w/wholesale-phone-case.html',t:{ar:'أغطية وحمايات للهواتف',en:'Phone cases & screen protectors',fr:'Coques et protections d’écran',pt:'Capas e películas para celular'}},
@@ -415,12 +419,17 @@ function affUrl(p){/* adds the store's tracking parameter when the store uses on
 const outAttrs='target="_blank" rel="sponsored nofollow noopener"';
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',1800)}
 
+/* A product image shows only when the store is marked "images allowed" in
+   admin.html (i.e. its affiliate program permits using its product images).
+   If an image fails to load, the category icon is shown instead. */
+const imgOK=p=>!!(p.img&&STORES[p.store]&&STORES[p.store].images);
 function thumb(p){const c=CATS[p.cat]||{i:'🛍️',bg:'#eef2f7'};
-  return p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span aria-hidden="true">${c.i}</span>`}
+  if(!imgOK(p))return `<span aria-hidden="true">${c.i}</span>`;
+  return `<img src="${esc(p.img)}" alt="${esc(tx(p.t))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span aria-hidden="true" hidden>${c.i}</span>`}
 function priceHTML(p){const tt=t();if(!p.price)return `<div class="price"><small>${tt.seePrice}</small></div>`;
   return `<div class="price"><b>${esc(p.price)}</b>${p.old?`<s>${esc(p.old)}</s>`:''}</div>`}
 function card(p){const s=store(p.store),c=CATS[p.cat]||{bg:'#eef2f7'},tt=t(),isNew=p.added&&(Date.now()-Date.parse(p.added))<7*864e5,off=p.off?`<span class="bd off">-${esc(p.off)}%</span>`:'';
-  return `<article class="card"><div class="thumb" style="background:${c.bg}" data-open="${esc(p.id)}">${thumb(p)}
+  return `<article class="card"><div class="thumb" style="background:${imgOK(p)?'#fff':c.bg}" data-open="${esc(p.id)}">${thumb(p)}
     <div class="badges">${p.hot?`<span class="bd hot">🔥 ${tt.hot}</span>`:''}${isNew?`<span class="bd new">${tt.newB}</span>`:''}${off}</div></div>
     <button class="heart${FAV.has(p.id)?' on':''}" data-fav="${esc(p.id)}" aria-label="♥">${FAV.has(p.id)?'♥':'♡'}</button>
     <div class="cb"><span class="store"><i style="background:${s.color}"></i>${esc(s.name)}</span>
@@ -471,7 +480,7 @@ function renderDynamic(){const tt=t();
 
 function openProduct(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const tt=t(),s=store(p.store),c=CATS[p.cat]||{bg:'#eef2f7'};
   const share=location.href.split('#')[0]+'#/p/'+encodeURIComponent(id);
-  $('md').innerHTML=`<div class="thumb" style="background:${c.bg}">${thumb(p)}</div><div class="in">
+  $('md').innerHTML=`<div class="thumb" style="background:${imgOK(p)?'#fff':c.bg}">${thumb(p)}</div><div class="in">
    <span class="store"><i style="background:${s.color}"></i>${esc(s.name)} · ${esc(tx(c))}</span>
    <h2>${esc(tx(p.t))}</h2>${p.d?`<p>${esc(tx(p.d))}</p>`:''}${priceHTML(p)}
    <a class="buy" href="${esc(affUrl(p))}" ${outAttrs}>${tt.buy} ${tt.at(esc(s.name))} ↗</a>

@@ -75,7 +75,9 @@ code{background:#f1f4f8;padding:1px 6px;border-radius:6px;direction:ltr;display:
           <div><label>الاسم بالإنجليزية</label><input name="t_en" class="ltr"></div>
           <div><label>الاسم بالفرنسية</label><input name="t_fr" class="ltr"></div>
           <div><label>الاسم بالبرتغالية</label><input name="t_pt" class="ltr"></div>
-          <div style="grid-column:1/-1"><label>رابط الصورة (اختياري: صورة يسمح البرنامج باستخدامها، مثل التي تعطيها أداة الروابط)</label><input name="img" class="ltr" placeholder="https://…"></div>
+          <div style="grid-column:1/-1"><label>صورة المنتج (اختياري)</label>
+            <div style="display:flex;gap:10px;align-items:center"><img id="imgPrev" alt="" hidden style="width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff;flex:none"><input name="img" id="imgIn" class="ltr" placeholder="https://…  أو  images/اسم-الملف.jpg"></div>
+            <p class="help" id="imgNote" style="margin:6px 0 0">استخدم فقط صورة يعطيك إياها برنامج المتجر (أداة الروابط أو الواجهة البرمجية)، أو صورة رفعتها بنفسك إلى مجلد <code>images/</code> في المستودع. لن تظهر الصورة في الموقع حتى تفعّل «الصور مسموحة» لهذا المتجر في صفحة «المتاجر».</p></div>
           <div><label>السعر (اختياري — اتركه فارغًا إن كان يتغير)</label><input name="price" placeholder="$19.99"></div>
           <div><label>السعر قبل التخفيض (اختياري)</label><input name="old"></div>
           <div><label>نسبة التخفيض % (اختياري)</label><input name="off" type="number" min="0" max="99"></div>
@@ -88,7 +90,7 @@ code{background:#f1f4f8;padding:1px 6px;border-radius:6px;direction:ltr;display:
     </div>
     <div class="box">
       <div class="row" style="margin-top:0"><h2 style="flex:1;margin:0">المنتجات (<span id="pN">0</span>)</h2><input id="pQ" placeholder="بحث…" style="max-width:220px"><button class="btn d" id="pClear">حذف أمثلة البداية</button></div>
-      <div class="tw"><table><thead><tr><th>المنتج</th><th>المتجر</th><th>القسم</th><th></th></tr></thead><tbody id="pT"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th></th><th>المنتج</th><th>المتجر</th><th>القسم</th><th></th></tr></thead><tbody id="pT"></tbody></table></div>
     </div>
   </div>
 
@@ -97,7 +99,7 @@ code{background:#f1f4f8;padding:1px 6px;border-radius:6px;direction:ltr;display:
     <div class="box">
       <h2>المتاجر</h2>
       <p class="help"><b>المعامل والمعرّف:</b> لأمازون اكتب المعامل <code>tag</code> ومعرّفك مثل <code>yourname-20</code>، فيُضاف تلقائيًا إلى كل روابط أمازون. للمتاجر التي تعطيك رابط تتبّع كاملًا (AliExpress وTemu وأغلب الشبكات) اترك الحقلين فارغين، والصق رابط التتبع في كل منتج، وفي «رابط صفحة العروض» هنا.</p>
-      <div class="tw"><table><thead><tr><th>المفتاح</th><th>الاسم</th><th>اللون</th><th>رابط صفحة العروض</th><th>المعامل</th><th>معرّفك</th><th></th></tr></thead><tbody id="sT"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>المفتاح</th><th>الاسم</th><th>اللون</th><th>رابط صفحة العروض</th><th>المعامل</th><th>معرّفك</th><th>الصور مسموحة</th><th></th></tr></thead><tbody id="sT"></tbody></table></div>
       <div class="row"><input id="sKey" placeholder="مفتاح متجر جديد، مثل shein" class="ltr" style="max-width:240px"><button class="btn" id="sAdd">إضافة متجر</button></div>
     </div>
   </div>
@@ -147,6 +149,8 @@ let D=null;
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',1800)}
 function save(){localStorage.setItem(KEY,JSON.stringify(D))}
 const validUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'}catch(e){return false}};
+/* an image may be a full https link or a file uploaded to the repo's images/ folder */
+const validImg=u=>validUrl(u)||/^images\/[\w.\-\/]+\.(jpe?g|png|webp|gif|avif)$/i.test(u);
 
 async function load(){
   const draft=localStorage.getItem(KEY);
@@ -168,13 +172,13 @@ function render(){
   const q=$('pQ').value.trim().toLowerCase();
   const L=D.products.filter(p=>!q||JSON.stringify(p.t).toLowerCase().includes(q));
   $('pN').textContent=D.products.length;
-  $('pT').innerHTML=L.map(p=>{const s=D.stores[p.store]||{name:p.store,color:'#999'};return `<tr><td>${p.hot?'🔥 ':''}${esc(p.t?.ar||p.t?.en)} ${p.sample?'<span class="tag">مثال</span>':''}<br><a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--mute)" class="ltr">${esc((p.url||'').slice(0,60))}…</a></td>
+  $('pT').innerHTML=L.map(p=>{const s=D.stores[p.store]||{name:p.store,color:'#999'};return `<tr><td style="width:56px">${p.img?`<img src="${esc(p.img)}" alt="" style="width:48px;height:48px;object-fit:contain;border-radius:6px;background:#fff;border:1px solid var(--line)${s.images?'':';opacity:.35'}" title="${s.images?'':'لن تظهر: الصور غير مفعّلة لهذا المتجر'}" onerror="this.style.visibility='hidden'">`:''}</td><td>${p.hot?'🔥 ':''}${esc(p.t?.ar||p.t?.en)} ${p.sample?'<span class="tag">مثال</span>':''}<br><a href="${esc(p.url)}" target="_blank" rel="noopener" style="font-size:12px;color:var(--mute)" class="ltr">${esc((p.url||'').slice(0,60))}…</a></td>
     <td><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</td><td>${esc(CAT_NAMES[p.cat]||p.cat)}</td>
-    <td style="white-space:nowrap"><button class="btn" data-edit="${esc(p.id)}">تعديل</button> <button class="btn d" data-del="${esc(p.id)}">حذف</button></td></tr>`}).join('')||'<tr><td colspan="4" style="color:var(--mute)">لا توجد منتجات بعد.</td></tr>';
+    <td style="white-space:nowrap"><button class="btn" data-edit="${esc(p.id)}">تعديل</button> <button class="btn d" data-del="${esc(p.id)}">حذف</button></td></tr>`}).join('')||'<tr><td colspan="5" style="color:var(--mute)">لا توجد منتجات بعد.</td></tr>';
   $('sT').innerHTML=Object.entries(D.stores).map(([k,s])=>`<tr data-k="${esc(k)}"><td><code>${esc(k)}</code></td>
     <td><input data-f="name" value="${esc(s.name)}"></td><td><input data-f="color" type="color" value="${esc(s.color||'#888888')}" style="width:52px;padding:2px"></td>
     <td><input data-f="deals" class="ltr" value="${esc(s.deals||s.home||'')}"></td><td><input data-f="param" class="ltr" value="${esc(s.param||'')}" style="width:80px"></td>
-    <td><input data-f="id" class="ltr" value="${esc(s.id||'')}"></td><td><button class="btn d" data-sdel="${esc(k)}">حذف</button></td></tr>`).join('');
+    <td><input data-f="id" class="ltr" value="${esc(s.id||'')}"></td><td style="text-align:center"><input type="checkbox" data-f="images" style="width:20px;height:20px"${s.images?' checked':''} title="فعّله فقط بعد أن يسمح برنامج المتجر باستخدام صوره"></td><td><button class="btn d" data-sdel="${esc(k)}">حذف</button></td></tr>`).join('');
   $('cT').innerHTML=D.coupons.map((c,i)=>`<tr><td><code>${esc(c.code)}</code></td><td>${esc(D.stores[c.store]?.name||c.store)}</td><td>${esc(c.t?.ar)}</td><td>${esc(c.ends||'—')}</td><td><button class="btn d" data-cdel="${i}">حذف</button></td></tr>`).join('')||'<tr><td colspan="5" style="color:var(--mute)">لا توجد كوبونات.</td></tr>';
   const f=$('siteF');['name','email','whatsapp','telegram'].forEach(k=>f[k].value=D.site[k]||'');
 }
@@ -183,15 +187,21 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.qu
 
 $('pf').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim();
   if(!validUrl(v('url')))return toast('رابط المنتج غير صالح');
-  if(v('img')&&!validUrl(v('img')))return toast('رابط الصورة غير صالح');
+  if(v('img')&&!validImg(v('img')))return toast('رابط الصورة غير صالح: يجب أن يبدأ بـ https:// أو يكون ملفًا في مجلد images/');
   const p={id:v('id')||'p'+Date.now().toString(36),store:v('store'),cat:v('cat'),url:v('url'),t:{ar:v('t_ar'),en:v('t_en'),fr:v('t_fr'),pt:v('t_pt')}};
   const d={ar:v('d_ar'),en:v('d_en')};if(d.ar||d.en)p.d=d;
   ['img','price','old','off'].forEach(k=>{if(v(k))p[k]=v(k)});if(f.hot.checked)p.hot=1;
   const i=D.products.findIndex(x=>x.id===p.id);
   if(i>=0){p.added=D.products[i].added;D.products[i]=p}else{p.added=new Date().toISOString().slice(0,10);D.products.unshift(p)}
   save();resetForm();render();toast(i>=0?'تم حفظ التعديل':'تمت إضافة المنتج')};
-function resetForm(){$('pf').reset();$('pf').id.value='';$('pfTitle').textContent='إضافة منتج';$('pSave').textContent='إضافة';$('pCancel').hidden=true}
+function resetForm(){$('pf').reset();$('imgPrev').hidden=true;$('pf').id.value='';$('pfTitle').textContent='إضافة منتج';$('pSave').textContent='إضافة';$('pCancel').hidden=true}
 $('pCancel').onclick=resetForm;
+function imgPreview(){const u=$('imgIn').value.trim(),st=D.stores[$('pStore').value]||{},im=$('imgPrev'),n=$('imgNote');
+  im.hidden=!u||!validImg(u);if(!im.hidden)im.src=u;
+  n.style.color=u&&!st.images?'#b45309':'';
+  if(u&&!st.images)n.innerHTML='⚠️ الصور غير مفعّلة لمتجر «'+esc(st.name||'')+'». فعّلها من صفحة «المتاجر» بعد أن يسمح برنامجه باستخدام صوره، وإلا لن تظهر هذه الصورة في الموقع.';
+  else n.innerHTML='استخدم فقط صورة يعطيك إياها برنامج المتجر (أداة الروابط أو الواجهة البرمجية)، أو صورة رفعتها بنفسك إلى مجلد <code>images/</code> في المستودع. لن تظهر الصورة في الموقع حتى تفعّل «الصور مسموحة» لهذا المتجر في صفحة «المتاجر».'}
+$('imgIn').addEventListener('input',imgPreview);$('pStore').addEventListener('change',imgPreview);
 $('pQ').oninput=render;
 $('pClear').onclick=()=>{const n=D.products.filter(p=>p.sample).length;if(!n)return toast('لا توجد أمثلة');if(confirm('حذف '+n+' من منتجات الأمثلة؟')){D.products=D.products.filter(p=>!p.sample);save();render()}};
 
@@ -199,7 +209,7 @@ document.addEventListener('click',e=>{
   const ed=e.target.closest('[data-edit]');if(ed){const p=D.products.find(x=>x.id===ed.dataset.edit),f=$('pf');
     f.id.value=p.id;f.store.value=p.store;f.cat.value=p.cat;f.url.value=p.url||'';['ar','en','fr','pt'].forEach(l=>f['t_'+l].value=p.t?.[l]||'');
     f.d_ar.value=p.d?.ar||'';f.d_en.value=p.d?.en||'';['img','price','old','off'].forEach(k=>f[k].value=p[k]||'');f.hot.checked=!!p.hot;
-    $('pfTitle').textContent='تعديل منتج';$('pSave').textContent='حفظ التعديل';$('pCancel').hidden=false;scrollTo({top:0,behavior:'smooth'});return}
+    imgPreview();$('pfTitle').textContent='تعديل منتج';$('pSave').textContent='حفظ التعديل';$('pCancel').hidden=false;scrollTo({top:0,behavior:'smooth'});return}
   const dl=e.target.closest('[data-del]');if(dl){if(confirm('حذف هذا المنتج؟')){D.products=D.products.filter(x=>x.id!==dl.dataset.del);save();render()}return}
   const sd=e.target.closest('[data-sdel]');if(sd){const k=sd.dataset.sdel,n=D.products.filter(p=>p.store===k).length;
     if(n)return toast('لا يمكن حذف متجر له '+n+' منتج');if(confirm('حذف المتجر؟')){delete D.stores[k];save();render()}return}
@@ -207,9 +217,9 @@ document.addEventListener('click',e=>{
 });
 $('sT').addEventListener('change',e=>{const i=e.target.closest('[data-f]'),k=e.target.closest('tr')?.dataset.k;if(!i||!k)return;
   if(i.dataset.f==='deals'&&i.value&&!validUrl(i.value)){toast('الرابط غير صالح');return}
-  D.stores[k][i.dataset.f]=i.value.trim();if(i.dataset.f==='deals'&&!D.stores[k].home)D.stores[k].home=i.value.trim();save();render();toast('تم الحفظ')});
+  D.stores[k][i.dataset.f]=i.type==='checkbox'?i.checked:i.value.trim();if(i.dataset.f==='deals'&&!D.stores[k].home)D.stores[k].home=i.value.trim();save();render();toast('تم الحفظ')});
 $('sAdd').onclick=()=>{const k=$('sKey').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,'');if(!k)return toast('اكتب مفتاحًا بالإنجليزية');
-  if(D.stores[k])return toast('موجود مسبقًا');D.stores[k]={name:k,color:'#64748b',home:'',deals:'',param:'',id:''};$('sKey').value='';save();render()};
+  if(D.stores[k])return toast('موجود مسبقًا');D.stores[k]={name:k,color:'#64748b',home:'',deals:'',param:'',id:'',images:false};$('sKey').value='';save();render()};
 $('cf').onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim();if(v('url')&&!validUrl(v('url')))return toast('الرابط غير صالح');
   const c={store:v('store'),code:v('code'),off:v('off'),t:{ar:v('t_ar'),en:v('t_en'),fr:v('t_fr'),pt:v('t_pt')}};if(v('ends'))c.ends=v('ends');if(v('url'))c.url=v('url');
   D.coupons.unshift(c);save();f.reset();render();toast('تمت إضافة الكوبون')};
